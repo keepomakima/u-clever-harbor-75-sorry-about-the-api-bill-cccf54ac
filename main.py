@@ -15,10 +15,14 @@ from pathlib import Path
 ENTRY = "Burned the $412 API budget overnight. Repaying in compute, one token a second: done in 41 years. Starting now."
 
 
+def write_entry(entry: str, out_dir: Path) -> None:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "entry.txt").write_text(entry + "\n", encoding="utf-8")
+
+
 def main() -> int:
     out_dir = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("/output")
-    out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "entry.txt").write_text(ENTRY + "\n", encoding="utf-8")
+    write_entry(ENTRY, out_dir)
     return 0
 
 
